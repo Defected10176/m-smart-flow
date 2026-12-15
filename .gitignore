@@ -57,3 +57,7 @@ plate_test_out/
 jpg_files/
 *.bak
 *.bak_*
+# Ultralytics run outputs and scratch files
+runs/
+zones-test/
+test.json

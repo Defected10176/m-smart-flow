@@ -77,6 +77,29 @@ Flags:
 - `--zones` path to a zones JSON file.
 - `--no-display` run without a window.
 
+## Run locally with our own weights (no API key)
+
+Our retrained model (v3, trained on our own frames) runs fully offline:
+
+```
+python vehicle_detection_api.py --source IMG_8844.MOV --zones zones_8844_spots_fixed.json --weights parking_v3_last.pt
+```
+
+`--weights` skips the Roboflow cloud entirely and defaults to `--conf 0.15`. Get the `.pt`
+files from the repo owner (they are gitignored). Useful extras: `--spots` (per-spot
+occupancy), `--moving` (ignore cars that are driving through), `--render OUT.mp4`
+(write a demo video), `--show-conf` (draw confidence scores).
+
+## Evaluate and benchmark models
+
+```
+python eval_car.py holdout_final\holdout.yaml parking_yolo26n.pt parking_v2_last.pt parking_v3_last.pt
+python bench_speed.py --weights parking_v3_last.pt --source demo_8844.mp4 --zones zones_8844_spots_fixed.json
+```
+
+- `eval_car.py` prints car precision / recall / mAP on the holdout set for each weights file.
+- `bench_speed.py` measures time per zone crop and updates per second on your machine.
+
 ## Calibrate zones for a new video or camera angle
 
 Zones are pixel coordinates, so they must be redrawn for each video/camera angle.
